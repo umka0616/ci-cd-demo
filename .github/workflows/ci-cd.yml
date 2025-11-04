@@ -1,0 +1,30 @@
+name: CI/CD Pipeline
+
+# Запускаем workflow при пуше в main или при PR
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1️⃣ Скачиваем код
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    # 2️⃣ Настраиваем Docker
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+
+    # 3️⃣ Собираем Docker образ
+    - name: Build Docker image
+      run: docker build -t ci-cd-demo .
+
+    # 4️⃣ Запускаем контейнер и проверяем вывод
+    - name: Run Docker container
+      run: docker run --rm ci-cd-demo node index.js
+
